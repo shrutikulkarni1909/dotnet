@@ -9,27 +9,23 @@ public class CustomerService : ICustomerService
     public CustomerService(ICustomerRepository repo)
     {
         this._repository = repo;
-    }
-    
+    }    
     public List<Customer> GetAll()
     {
         List<Customer> customers = new List<Customer>();
         customers=this._repository.GetAll();
         return customers;
     }
-
     public Customer GetById(int id)
     {
         Customer customer = this._repository.GetById(id);
         return customer;
     }
-
     public bool Add(Customer customer)
     {
         bool status = this._repository.Add(customer);
         return status;
     }
-
     public bool Update(int id, Customer customertoUpdate)
     {
         if (id != customertoUpdate.Id)
@@ -45,8 +41,6 @@ public class CustomerService : ICustomerService
         }
         return true;
     }
-
-
     public bool Delete(int id)
     {
         bool result = this._repository.Delete(id);

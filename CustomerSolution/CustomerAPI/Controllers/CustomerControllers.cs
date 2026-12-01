@@ -57,7 +57,6 @@ public class CustomerController : ControllerBase
             return BadRequest("Customer ID did not match");
         }
 
-        CustomerRepository repo = new CustomerRepository();
         bool result = this._service.Update(id,customer);
 
         if (!result)
