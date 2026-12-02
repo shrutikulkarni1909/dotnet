@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "ho1jYZ0x7/4=",
+  "success": true,
+  "projectFilePath": "E:\\Projects\\dotnet\\CustomerSolutionsIndex\\CustomerAPI\\CustomerAPI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Shrutick\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.14\\microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "C:\\Users\\Shrutick\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512"
+  ],
+  "logs": []
+}

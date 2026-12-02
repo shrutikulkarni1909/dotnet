@@ -1,0 +1,156 @@
+@model StudentPortal.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Student Login";
+}
+
+<style>
+    body {
+        background: #f3f6fb;
+    }
+
+    .login-container {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 8px;
+        color: #1e293b;
+        font-weight: 700;
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+    .login-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 25px;
+        color: #64748b;
+    }
+
+    .register-link a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+
+    .error-message {
+        background: #fee2e2;
+        color: #b91c1c;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2 class="login-title">Welcome Back!</h2>
+        <p class="login-subtitle">Login to your Student Portal</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-message">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Auth" asp-action="Login" method="post">
+
+            <div class="form-group">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       autocomplete="username" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" />
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a asp-controller="Auth" asp-action="Register">
+                Register here
+            </a>
+        </div>
+
+    </div>
+</div>

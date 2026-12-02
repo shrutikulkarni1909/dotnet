@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<style>
+    body {
+        background: #f3f6fb;
+    }
+
+    .dashboard-container {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        max-width: 650px;
+        background: white;
+        padding: 45px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .welcome-icon {
+        width: 75px;
+        height: 75px;
+        background: #dbeafe;
+        color: #2563eb;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 32px;
+    }
+
+    .dashboard-title {
+        color: #1e293b;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-subtitle {
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .success-message {
+        background: #dcfce7;
+        color: #166534;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .logout-btn {
+        display: inline-block;
+        padding: 12px 35px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+        <div class="welcome-icon">
+            &#10003;
+        </div>
+
+        <h2 class="dashboard-title">Student Dashboard</h2>
+
+        <h3>Welcome!</h3>
+
+        <p class="dashboard-subtitle">
+            We're glad to have you here.
+        </p>
+
+        <div class="success-message">
+            You have successfully logged in!
+        </div>
+
+        <a asp-controller="Auth"
+           asp-action="Login"
+           class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+</div>
